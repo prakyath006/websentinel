@@ -3,6 +3,7 @@ sqlalchemy
 pyyaml
 python-dotenv
 fastapi
+python-multipart
 uvicorn[standard]
 markdown
 pytest
