@@ -1,0 +1,10 @@
+- id: shellshock_ua_probe
+  name: Shellshock (CVE-2014-6271) probe via User-Agent
+  description: A bash function-definition payload injected into the User-Agent header,
+    as nikto and similar scanners use to test for Shellshock.
+  owasp_category: "A06:2021 - Vulnerable and Outdated Components"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [user_agent]
+  patterns:
+    - "\\(\\)\\s*\\{\\s*:;\\s*\\}"

@@ -1,0 +1,40 @@
+- id: xss_script_tag
+  name: Cross-Site Scripting - <script> tag
+  description: An injected <script> element.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)<script\\b"
+
+- id: xss_event_handler
+  name: Cross-Site Scripting - inline event handler
+  description: An HTML attribute like onerror=/onload= used to run injected JS.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)\\bon(error|load|click|mouseover|focus)\\s*="
+    - "(?i)<(img|svg|body|iframe)\\b[^>]*\\bon\\w+\\s*="
+
+- id: xss_javascript_uri
+  name: "Cross-Site Scripting - javascript: URI"
+  description: "A javascript: pseudo-protocol URI used to run injected JS."
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)javascript:"
+
+- id: xss_cookie_theft
+  name: Cross-Site Scripting - document.cookie access
+  description: Script payload reading document.cookie, typical of session-theft XSS.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)document\\.cookie"

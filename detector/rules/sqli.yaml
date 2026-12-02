@@ -1,0 +1,55 @@
+- id: sqli_tautology
+  name: SQL Injection - Tautology / boolean condition
+  description: A numeric or literal always-true/false comparison typical of boolean-based SQLi.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)\\b(and|or)\\b\\s*\\d+\\s*=\\s*\\d+"
+    - "(?i)\\bor\\b\\s+'[^']*'\\s*=\\s*'[^']*'"
+
+- id: sqli_union_select
+  name: SQL Injection - UNION SELECT
+  description: UNION-based injection attempting to append a second SELECT.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)\\bunion\\b(\\s+all)?\\s+select\\b"
+
+- id: sqli_time_based
+  name: SQL Injection - time-based blind
+  description: sleep/benchmark/waitfor delay used to detect blind SQLi via response timing.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)\\bsleep\\s*\\("
+    - "(?i)\\bbenchmark\\s*\\("
+    - "(?i)\\bwaitfor\\s+delay\\b"
+
+- id: sqli_error_based
+  name: SQL Injection - error-based / information_schema
+  description: Forces a DB error to leak data, or queries the schema catalog directly.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)\\binformation_schema\\b"
+    - "(?i)\\bextractvalue\\s*\\("
+    - "(?i)\\bxmltype\\s*\\("
+
+- id: sqli_comment_terminator
+  name: SQL Injection - comment terminator
+  description: A SQL comment sequence used to truncate the rest of a query.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: medium
+  fields: [uri, params, body]
+  patterns:
+    - "(--|#)\\s*\\S"
+    - "/\\*.*\\*/"

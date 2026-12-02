@@ -1,0 +1,16 @@
+- id: sensitive_file_probe
+  name: Sensitive file/path probe
+  description: A request path targeting a config, VCS, backup, admin, or FTP resource
+    typical of content-discovery scanning (ffuf, nikto, gobuster, dirbuster).
+  owasp_category: "A05:2021 - Security Misconfiguration"
+  mitre_technique: "T1595.003"
+  severity: medium
+  fields: [uri]
+  patterns:
+    - "(?i)/\\.git\\b"
+    - "(?i)/\\.env\\b"
+    - "(?i)\\.bak(\\b|$)"
+    - "(?i)/backup"
+    - "(?i)/admin\\b"
+    - "(?i)/ftp\\b"
+    - "(?i)/\\.(htpasswd|bash_history|psql_history|mysql_history|sh_history)\\b"

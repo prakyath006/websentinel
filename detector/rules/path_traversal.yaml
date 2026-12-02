@@ -1,0 +1,31 @@
+- id: path_traversal_dotdot
+  name: Path Traversal - ../ or ..\ sequence
+  description: Directory traversal sequence used to escape the web root.
+  owasp_category: "A01:2021 - Broken Access Control"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "\\.\\./"
+    - "\\.\\.\\\\"
+
+- id: path_traversal_sensitive_target
+  name: Path Traversal - known sensitive file target
+  description: A traversal attempt whose target is a well-known OS file.
+  owasp_category: "A01:2021 - Broken Access Control"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)/etc/passwd"
+    - "(?i)win\\.ini"
+
+- id: path_traversal_encoded_null
+  name: Path Traversal - encoded null byte
+  description: A %00 null-byte suffix historically used to bypass extension checks.
+  owasp_category: "A01:2021 - Broken Access Control"
+  mitre_technique: "T1190"
+  severity: medium
+  fields: [uri, params, body]
+  patterns:
+    - "%00"

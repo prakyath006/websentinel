@@ -1,0 +1,17 @@
+- id: scanner_user_agent
+  name: Known scanner/attack-tool User-Agent
+  description: Request's User-Agent identifies a well-known scanning or exploitation tool.
+  owasp_category: "A05:2021 - Security Misconfiguration"
+  mitre_technique: "T1595.002"
+  severity: medium
+  fields: [user_agent]
+  patterns:
+    - "(?i)sqlmap"
+    - "(?i)nikto"
+    - "(?i)ffuf"
+    - "(?i)fuzz faster u fool"
+    - "(?i)gobuster"
+    - "(?i)dirbuster"
+    - "(?i)nmap"
+    - "(?i)masscan"
+    - "(?i)hydra"

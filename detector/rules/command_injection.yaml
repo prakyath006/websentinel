@@ -1,0 +1,13 @@
+- id: cmdi_shell_metachar_command
+  name: Command Injection - shell metacharacter + known command
+  description: A shell metacharacter (; | && backtick $(...)) directly followed by a common
+    reconnaissance command, typical of OS command injection attempts.
+  owasp_category: "A03:2021 - Injection"
+  mitre_technique: "T1190"
+  severity: high
+  fields: [uri, params, body]
+  patterns:
+    - "(?i)[;|&`]\\s*(cat|id|whoami|uname|curl|wget|nc)\\b"
+    - "(?i)&&\\s*(cat|id|whoami|uname|curl|wget|nc)\\b"
+    - "(?i)\\$\\(\\s*(cat|id|whoami|uname|curl|wget|nc)\\b"
+    - "(?i)`\\s*(cat|id|whoami|uname|curl|wget|nc)\\b"
