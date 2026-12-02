@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #111827;
+  background: #f9fafb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+table {
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+}
+
+button {
+  cursor: pointer;
+}
