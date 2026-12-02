@@ -1,0 +1,93 @@
+# WebSentinel detector configuration. All tunable values live here, not in Python.
+
+paths:
+  log_file: data/logs/access.log
+  db_file: data/websentinel.db
+  rules_dir: detector/rules
+
+redaction:
+  # Case-insensitive substring match against JSON/form body field names.
+  sensitive_field_substrings: [password, pass, pwd, token, secret, authorization]
+  mask: "***REDACTED***"
+
+normalize:
+  max_url_decode_passes: 3
+
+behavioral:
+  login_bruteforce:
+    uri_prefix: /rest/user/login
+    failure_status: 401
+    min_failures: 5
+    window_seconds: 60
+    owasp_category: "A07:2021 - Identification and Authentication Failures"
+    mitre_technique: T1110.001
+    severity: high
+
+  dir_enumeration:
+    # Default signal: distinct paths requested in the window, any status code.
+    # Juice Shop's Angular SPA returns 200 (or 502 under load) for missing
+    # paths, never 404, so a 404-only signal never fires against it.
+    require_404: false
+    not_found_status: 404   # only used when require_404 is true
+    min_requests: 20        # only enforced when require_404 is true
+    min_distinct_paths: 15
+    window_seconds: 60
+    owasp_category: "A05:2021 - Security Misconfiguration"
+    mitre_technique: T1595.003
+    severity: medium
+
+  request_rate_anomaly:
+    window_seconds: 10
+    max_requests_per_window: 100   # > 10 req/s sustained for >= window_seconds
+    cooldown_seconds: 10           # suppress re-firing while the burst continues
+    owasp_category: "A05:2021 - Security Misconfiguration"
+    mitre_technique: "T1595"
+    severity: medium
+
+# IPs/benign traffic used as the baseline for success-indicator detection (Task 4).
+lab:
+  benign_ips: [172.28.0.11, 172.28.0.12, 172.28.0.13]
+
+correlation:
+  incident_gap_minutes: 15   # new incident per source IP after this much silence
+
+stages:
+  # rule_id patterns (fnmatch-style, "*" wildcard) -> attack stage. possible_success
+  # is never listed here: it's set only by detector/correlation/success.py.
+  recon:
+    - scanner_user_agent
+    - sensitive_file_probe
+    - behavioral_dir_enumeration
+    - behavioral_request_rate_anomaly
+  exploitation_attempt:
+    - "sqli_*"
+    - "xss_*"
+    - "path_traversal_*"
+    - "cmdi_*"
+    - shellshock_ua_probe
+    - behavioral_login_bruteforce
+
+success:
+  # An alert's request got a 2xx AND body_bytes_sent > this many times the median
+  # body_bytes_sent for the SAME uri across all benign-IP traffic (skipped if no
+  # benign baseline exists for that exact uri).
+  body_bytes_multiplier: 3
+
+severity:
+  levels: [low, medium, high, critical]   # ascending order; severity never auto-decreases
+  multi_category_bump_threshold: 3        # >=N distinct OWASP categories bumps one level
+
+escalation:
+  cooldown_minutes: 10
+  webhook_env_var: ALERT_WEBHOOK_URL
+
+# Known-benign IPs/path prefixes that should never alert or be correlated (Task 7).
+# Applied inside the signature/behavioral engines, not just at triage time.
+allowlist:
+  ips: []
+  path_prefixes: []
+
+api:
+  stats_bucket_minutes: 5   # default bucket size for GET /api/stats' alerts_over_time
+  top_ips_limit: 10
+  cors_origins: ["http://localhost:5173"]   # Vite dev server default
