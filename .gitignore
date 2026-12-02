@@ -1,0 +1,11 @@
+.env
+# data/logs/access.log, data/ground_truth.jsonl, and data/websentinel.db are intentionally
+# NOT ignored below: the test suite (Phases 3-6) is built to run against this one real
+# captured dataset, so it's kept as a committed fixture rather than regenerated per clone.
+__pycache__/
+.ruff_cache/
+.venv/
+node_modules/
+dashboard/dist/
+.env.local
+dashboard/.env
